@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture du tunnel &amp; plan d'action — Mezaelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --or:#A67822; --or-eclat:#CE9C09; --brun:#1C1800; --brun2:#452E00;
+  --magenta:#DD0044; --gris:#7A7A7A; --gris-fonce:#444444; --vert:#5FB968;
+  --rose:#C95F7A; --creme:#FBF9F5; --blanc:#FFFFFF; --line:#ECE6DA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--gris-fonce);background:var(--creme);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+h1,h2,h3,h4{color:var(--brun);font-weight:700;line-height:1.18;letter-spacing:-.01em}
+p{margin:.5em 0}
+a{color:var(--magenta);text-decoration:none}
+
+.cover{background:radial-gradient(120% 90% at 80% -10%, #2a2400 0%, var(--brun) 55%, #120f00 100%);color:var(--creme);padding:72px 0 58px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(206,156,9,.35),transparent 70%)}
+.cover .wrap{position:relative;z-index:1}
+.cover .eyebrow{color:var(--or-eclat)}
+.cover h1{color:var(--blanc);font-size:2.5rem;margin:.35em 0 .3em;max-width:17ch}
+.cover .lede{color:#E9E0CC;font-size:1.06rem;font-weight:300;max-width:56ch}
+.cover .by{margin-top:28px;font-size:.85rem;color:#C9BE9E;border-top:1px solid rgba(206,156,9,.3);padding-top:16px}
+.cover .by b{color:var(--or-eclat);font-weight:600}
+
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:1.55rem;margin-bottom:.15em}
+section .sub{color:var(--gris);font-size:.95rem;margin-bottom:1.3em}
+
+.note{background:#FFF9EC;border:1px solid #E9DCB8;border-left:4px solid var(--or);border-radius:8px;padding:16px 18px;font-size:.9rem;color:var(--brun2)}
+.note b{color:var(--brun)}
+
+.thesis{background:linear-gradient(90deg,#2a2400,var(--brun));color:var(--creme);border-radius:14px;padding:26px 28px;margin-bottom:22px}
+.thesis .q{font-size:1.32rem;font-weight:600;color:var(--blanc);line-height:1.35}
+.thesis .q span{color:var(--or-eclat)}
+.thesis p{color:#E9E0CC;font-size:.92rem;margin:.6em 0 0}
+
+.findings{display:grid;gap:13px}
+.finding{display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start;background:var(--blanc);border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+.finding .n{font-weight:700;color:var(--or);font-size:1.2rem;line-height:1.3}
+.finding b{color:var(--brun)}
+
+.funnel{display:flex;flex-direction:column;align-items:center;gap:5px;margin:4px 0 28px}
+.funnel .bar{height:13px;border-radius:7px;background:linear-gradient(90deg,var(--or-eclat),var(--or));opacity:.92}
+.funnel .lab{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-weight:600;margin-top:2px}
+.funnel .row{display:flex;flex-direction:column;align-items:center}
+
+.stage{background:var(--blanc);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:15px;border-left:5px solid var(--c,var(--or))}
+.stage .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.stage .step{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--or))}
+.stage h3{font-size:1.18rem}
+.stage .principe{font-size:.95rem;color:var(--brun2);background:#FBF6EA;border-radius:8px;padding:10px 14px;margin:0 0 12px}
+.stage .principe b{color:var(--brun)}
+.stage h4{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:7px;font-weight:600}
+.stage ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.stage li{font-size:.93rem;padding-left:18px;position:relative}
+.stage li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--c,var(--or))}
+
+.utm{background:#1C1800;color:var(--creme);border-radius:14px;padding:22px 26px;margin-top:4px}
+.utm h3{color:var(--or-eclat);font-size:1.05rem;margin-bottom:6px}
+.utm p{color:#E9E0CC;font-size:.93rem}
+
+.months{display:grid;gap:15px}
+.month{background:var(--blanc);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.month .mh{background:linear-gradient(90deg,#2a2400,var(--brun));color:var(--creme);padding:14px 22px;display:flex;align-items:baseline;gap:14px}
+.month .mh .tag2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or-eclat);font-weight:600}
+.month .mh h3{color:var(--blanc);font-size:1.1rem}
+.month .body{padding:18px 22px}
+.month ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.month li{font-size:.93rem;padding-left:20px;position:relative}
+.month li::before{content:"→";position:absolute;left:0;color:var(--or);font-weight:700}
+.month .out{margin-top:14px;font-size:.84rem;color:var(--brun2);background:#FBF6EA;border-radius:8px;padding:10px 14px}
+.month .out b{color:var(--brun)}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:6px}
+.lead-in{margin-bottom:18px}
+.lead-in p{font-size:1rem;color:var(--gris-fonce)}
+.lead-in b{color:var(--brun)}
+.cases{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.cases li{font-size:.93rem;padding-left:18px;position:relative}
+.cases li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--or)}
+.cases b{color:var(--brun)}
+.proof{margin-top:15px;font-size:.8rem;color:var(--brun2);background:#FBF6EA;border:1px solid #EBDFC0;border-radius:8px;padding:8px 12px;display:flex;gap:9px;align-items:flex-start}
+.proof .ck{color:var(--vert);font-weight:700;flex-shrink:0}
+.proof b{color:var(--brun)}
+.mini{background:var(--blanc);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.mini h4{font-size:1rem;margin-bottom:6px;letter-spacing:0;text-transform:none;color:var(--brun)}
+.mini p{font-size:.9rem;color:var(--gris-fonce)}
+.ext{background:var(--blanc);border:1px dashed #D9CDB2;border-radius:12px;padding:20px 22px}
+.ext h4{font-size:1rem;margin-bottom:8px}
+.ext ul{columns:2;column-gap:28px;list-style:none}
+.ext li{font-size:.9rem;padding-left:16px;position:relative;margin-bottom:6px;break-inside:avoid}
+.ext li::before{content:"·";position:absolute;left:3px;color:var(--or);font-weight:700}
+.pillars{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;border:1px solid var(--line);border-radius:20px;padding:4px 12px;background:var(--blanc)}
+.dot{width:10px;height:10px;border-radius:50%}
+
+.ethic{background:#1C1800;color:var(--creme);border-radius:14px;padding:26px}
+.ethic h3{color:var(--or-eclat);font-size:1.1rem;margin-bottom:10px}
+.ethic ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ethic li{font-size:.92rem;padding-left:20px;position:relative;color:#E9E0CC}
+.ethic li::before{content:"✦";position:absolute;left:0;color:var(--or-eclat);font-size:.8em;top:.2em}
+.ethic b{color:var(--blanc)}
+
+footer{padding:32px 0 54px;text-align:center;color:var(--gris);font-size:.84rem}
+footer b{color:var(--brun)}
+
+@media (max-width:640px){
+  .cover h1{font-size:1.9rem}
+  .ext ul{columns:1}
+  .cards2{grid-template-columns:1fr}
+  .funnel .lab{font-size:.5rem}
+}
+@media print{body{background:#fff}section,.month,.stage,.finding,.ext{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow">Lecture du tunnel &amp; plan d'action · Candidature Content Manager</div>
+    <h1>Pas des vues — des leads qualifiés</h1>
+    <p class="lede">Une lecture externe du tunnel de Mezaelle et le système d'acquisition que je mettrais en place — du premier contact sur les réseaux jusqu'au revenu récurrent, sans jamais trahir sa voix ni sa ligne éthique.</p>
+    <p class="by">Préparé par <b>Erwan Jacquet</b> · 2026 · Document de travail destiné à la direction</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <div class="lead-in">
+    <p><b>Je candidate au poste de Content Manager.</b> Ce document va volontairement au-delà du contenu : il montre comment je relie l'ensemble du tunnel et de l'écosystème, fort de mon expérience en e-commerce et en infoprenariat. <b>Rien ici n'est théorique — chaque levier qui suit, je l'ai déjà conçu et mis en œuvre</b>, avec mon équipe ou seul, sur deux activités réelles :</p>
+    <ul class="cases">
+      <li><b>Prime Sneakers</b> — marque e-commerce menée de zéro à 6 M€ en 2,5 ans (email + SMS = 35 à 40 % des ventes).</li>
+      <li><b>Pascal Maffre Coaching</b> — acquisition d'une formation high-ticket, jusqu'à 300 000 € de CA mensuel sur le marché francophone.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <b>Posture.</b> Je regarde ce tunnel de l'extérieur : je n'ai pas encore accès aux données internes de la marque (KPI, thèmes traités, produit phare, récurrence d'achat…), que l'équipe suit déjà de son côté. Ce document ne juge donc pas la performance interne — il présente le <b>système d'acquisition que je mettrais en place et piloterais</b>. Les chiffres se caleront ensemble une fois en poste.
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Le principe directeur</div>
+  <h2>Une seule boussole</h2>
+  <p class="sub">Tout le système découle de cette idée.</p>
+  <div class="thesis">
+    <div class="q">« On ne cherche pas des viewers ni des abonnés. <span>On cherche des leads qualifiés.</span> »</div>
+    <p>Une vue, un like, un abonné ne rapportent rien tant qu'ils ne deviennent pas un contact dans la liste. La visibilité nourrit le tunnel ; elle ne le remplace pas.</p>
+  </div>
+  <div class="findings">
+    <div class="finding"><div class="n">1</div><div><b>Chaque contenu de découverte finit sur une capture.</b> Court, podcast, Pinterest, publicité : tout ramène vers un tunnel de capture de lead — jamais une simple vue.</div></div>
+    <div class="finding"><div class="n">2</div><div><b>Le lead se capture contre une ressource gratuite</b> (prénom, nom, téléphone, email), souvent via un webinaire enregistré rejoué en evergreen.</div></div>
+    <div class="finding"><div class="n">3</div><div><b>Une fois capté, on ne le lâche plus.</b> Email, SMS et newsletter, avec du gratuit utile <i>et</i> des offres à paliers — petit, moyen et fort prix.</div></div>
+    <div class="finding"><div class="n">4</div><div><b>Le récurrent finance la croissance.</b> Petites formations, abonnements collectifs, à terme une appli d'auto-travail : ces revenus réguliers réalimentent la pub et les événements.</div></div>
+    <div class="finding"><div class="n">5</div><div><b>Tout est tracké par UTM</b> pour savoir où intensifier (organique ou payant) — en complément des données que l'équipe possède déjà.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Le système</div>
+  <h2>Le tunnel que je mettrais en place</h2>
+  <p class="sub">Cinq étages, du premier contact au revenu récurrent.</p>
+
+  <div class="funnel" aria-hidden="true">
+    <div class="row"><div class="bar" style="width:100%"></div><div class="lab">Attirer</div></div>
+    <div class="row"><div class="bar" style="width:80%"></div><div class="lab">Capturer</div></div>
+    <div class="row"><div class="bar" style="width:62%"></div><div class="lab">Fidéliser</div></div>
+    <div class="row"><div class="bar" style="width:44%"></div><div class="lab">Monétiser</div></div>
+    <div class="row"><div class="bar" style="width:28%;background:linear-gradient(90deg,#8a6a1c,var(--vert))"></div><div class="lab">Réinvestir</div></div>
+  </div>
+
+  <div class="stage" style="--c:var(--magenta)">
+    <div class="head"><span class="step">Étage 1 — Attirer</span><h3>Sans jamais viser la simple vue</h3></div>
+    <p class="principe"><b>Le principe.</b> Chaque contenu de découverte doit ramener vers une capture — sinon il ne sert pas le business.</p>
+    <h4>Ce que je mettrais en place</h4>
+    <ul>
+      <li>Découper les vidéos longues YouTube en clips viraux (TikTok, Reels, Shorts), chacun terminé par un <b>CTA qui renvoie obligatoirement</b> à un tunnel de capture.</li>
+      <li>Passer ces mêmes vidéos en <b>version podcast</b> sur les plateformes connues — un nouveau flux qui ramène vers les tunnels.</li>
+      <li><b>Pinterest</b> : des visuels parlants sur un thème fort qui renvoient vers une capture de lead.</li>
+      <li><b>Publicité Meta</b> (déjà excellente) vers les webinaires et événements — on garde et on amplifie ce qui marche.</li>
+    </ul>
+    <div class="proof"><span class="ck">✓</span><span><b>Déjà piloté :</b> création de contenu vidéo / photo, copywriting et acquisition payante (Meta, Google) chez Pascal Maffre Coaching, et publicité e-commerce chez Prime Sneakers.</span></div>
+  </div>
+
+  <div class="stage" style="--c:var(--or)">
+    <div class="head"><span class="step">Étage 2 — Capturer</span><h3>De la vue au contact</h3></div>
+    <p class="principe"><b>Le principe.</b> Le lead se capture toujours contre une ressource gratuite, en échange des coordonnées (prénom, nom, téléphone, email).</p>
+    <h4>Ce que je mettrais en place</h4>
+    <ul>
+      <li>Un <b>aimant clair</b> à la fin de chaque contenu : vidéo de formation, mini-conférence en ligne, ou autre ressource utile.</li>
+      <li>Un <b>webinaire enregistré rejoué en evergreen</b> (à renouveler tous les 3 à 5 mois) — gain de temps et conversion en continu.</li>
+      <li>Des <b>balises méta + UTM</b> sur chaque point d'entrée pour savoir ce qui capte vraiment.</li>
+    </ul>
+    <div class="proof"><span class="ck">✓</span><span><b>Déjà construit :</b> tunnels de capture, webinaires sur plusieurs jours et séquences de replay par email chez Pascal Maffre Coaching.</span></div>
+  </div>
+
+  <div class="stage" style="--c:var(--rose)">
+    <div class="head"><span class="step">Étage 3 — Fidéliser</span><h3>Ne jamais lâcher le lead</h3></div>
+    <p class="principe"><b>Le principe.</b> Une fois le contact obtenu, on l'accompagne en continu — du gratuit utile <i>et</i> des offres, sans le laisser s'éteindre.</p>
+    <h4>Ce que je mettrais en place</h4>
+    <ul>
+      <li>Distinguer nettement deux types d'envois : les <b>emails informatifs</b> (nouvelle vidéo YouTube, article de blog, podcast) et les <b>contenus pensés exprès pour la newsletter</b>, selon les thèmes des vidéos longues.</li>
+      <li>Des <b>séquences email</b> qui présentent les formations, les inscriptions aux webinaires et les nouvelles offres.</li>
+      <li>Du <b>SMS marketing</b> sur les leads organiques, pour les moments forts.</li>
+    </ul>
+    <div class="proof"><span class="ck">✓</span><span><b>Déjà géré :</b> email + SMS marketing générant 35 à 40 % des ventes chez Prime Sneakers, et newsletters / séquences de nurturing chez Pascal Maffre Coaching.</span></div>
+  </div>
+
+  <div class="stage" style="--c:var(--vert)">
+    <div class="head"><span class="step">Étage 4 — Monétiser</span><h3>Par paliers : petit, moyen, fort prix</h3></div>
+    <p class="principe"><b>Le principe.</b> On propose un chemin pour chaque budget, du gratuit au premium — chacun avance à son rythme.</p>
+    <h4>Ce que je mettrais en place</h4>
+    <ul>
+      <li><b>Offre d'entrée</b> : des formations rapides à petit prix (59-69 €) avec un <b>espace de formation dédié</b> dès l'achat.</li>
+      <li>Depuis cet espace : <b>upsells</b>, entretiens individuels, formations complémentaires, séquences vers les offres plus hautes.</li>
+      <li><b>Abonnements récurrents</b> : séances collectives (Discord, etc.) = revenu régulier.</li>
+      <li>Les offres phares existantes (Club Mezaelle®, formations, livre <i>Élan d'éveil</i>, événements) en haut de gamme.</li>
+      <li><b>Boutique en ligne brandée Mezaelle</b> : produits physiques liés aux thèmes et aux exercices (accessoires, outils) + produits d'infoprenariat — en marque propre plutôt qu'en affiliation, pour garder la valeur et la cohérence.</li>
+    </ul>
+    <div class="proof"><span class="ck">✓</span><span><b>Déjà réalisé :</b> offre de formation high-ticket avec espace dédié et pilotage du closing chez Pascal Maffre Coaching, et boutique e-commerce brandée de 0 à 6 M€ chez Prime Sneakers.</span></div>
+  </div>
+
+  <div class="stage" style="--c:var(--brun)">
+    <div class="head"><span class="step">Étage 5 — Réinvestir</span><h3>Faire tourner la machine</h3></div>
+    <p class="principe"><b>Le principe.</b> Les revenus récurrents financent la pub et les événements, qui ramènent de nouveaux leads. La boucle s'auto-alimente.</p>
+    <h4>Ce que je mettrais en place</h4>
+    <ul>
+      <li>Réinvestir le récurrent (petits abonnements) dans la <b>publicité en ligne</b> et les événements ponctuels (webinaires, séminaires).</li>
+      <li><b>Vision moyen terme</b> : une plateforme / application (Android &amp; Apple) d'auto-travail sur les thèmes de Mezaelle — gratuite au départ, certaines fonctions payantes, donnant accès en réduction aux formations, accompagnements, séminaires et rendez-vous personnalisés.</li>
+      <li>Relier l'appli à la boutique : quand un exercice demande un accessoire ou un outil, la boutique brandée le propose — l'écosystème se nourrit lui-même.</li>
+    </ul>
+    <div class="proof"><span class="ck">✓</span><span><b>Déjà pratiqué :</b> réinvestissement des marges dans la publicité en ligne pour scaler une marque de zéro à 6 M€ (Prime Sneakers).</span></div>
+  </div>
+
+  <div class="utm">
+    <h3>Le fil qui relie tout : les UTM</h3>
+    <p>Des balises méta et UTM sur <b>chaque élément d'acquisition</b> (organique ou payant) pour savoir ce qui est pertinent et où mettre l'intensité. C'est ce qui permet d'arbitrer sans deviner — en s'appuyant aussi sur les données que l'équipe possède déjà.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Segmentation</div>
+  <h2>Deux audiences, deux chemins</h2>
+  <p class="sub">La marque parle à la fois au grand public et aux professionnels. Autant router chacun vers le bon parcours.</p>
+  <div class="cards2">
+    <div class="mini"><h4>B2C — le particulier</h4><p>En quête de mieux-être : contenu, formations, Club, produits. Parcours « avancer à son rythme », du gratuit au premium.</p></div>
+    <div class="mini"><h4>B2B — le professionnel / futur praticien</h4><p>Visé par les formations « devenir formateur / praticien » : un parcours dédié, des offres et un discours différents.</p></div>
+  </div>
+  <p style="margin-top:14px">Le tri se fait simplement : <b>un questionnaire envoyé par email</b> (peu après la capture) demande si la personne avance pour elle-même ou souhaite en faire une activité. Selon la réponse, on <b>route le lead vers des séquences email / SMS distinctes</b> — offres, rythme et ton adaptés à son projet. <i>(À affiner avec l'équipe : je n'ai pas, en vision externe, le détail de l'offre B2B.)</i></p>
+  <div class="proof"><span class="ck">✓</span><span><b>Déjà pratiqué :</b> qualification et routage des leads, segmentation par niveau d'engagement et pilotage du closing chez Pascal Maffre Coaching.</span></div>
+</section>
+
+<section>
+  <div class="eyebrow">Le plan</div>
+  <h2>90 jours pour brancher la machine</h2>
+  <p class="sub">Chaque mois produit un livrable concret.</p>
+  <div class="months">
+    <div class="month">
+      <div class="mh"><span class="tag2">Mois 1</span><h3>M'aligner &amp; brancher le suivi</h3></div>
+      <div class="body">
+        <ul>
+          <li>Prendre connaissance de l'existant avec l'équipe (offres, thèmes, ce qu'ils mesurent déjà).</li>
+          <li>Poser les balises UTM sur l'ensemble du tunnel d'acquisition.</li>
+          <li>Lancer le moteur de format court : 1 pièce-mère YouTube → cascade de clips → capture.</li>
+        </ul>
+        <div class="out"><b>Livrable :</b> un tunnel d'acquisition tracé de bout en bout et les premiers clips qui ramènent des leads.</div>
+      </div>
+    </div>
+    <div class="month">
+      <div class="mh"><span class="tag2">Mois 2</span><h3>Alimenter &amp; capturer</h3></div>
+      <div class="body">
+        <ul>
+          <li>Déployer la cascade : podcast (vidéos longues) + Pinterest, un canal à la fois.</li>
+          <li>Mettre en place le webinaire evergreen et l'aimant par thème.</li>
+          <li>Lancer la mécanique email / SMS / newsletter (informatif vs newsletter dédiée).</li>
+        </ul>
+        <div class="out"><b>Livrable :</b> plusieurs points d'entrée qui capturent, et un système email/SMS qui accompagne le lead 24/7.</div>
+      </div>
+    </div>
+    <div class="month">
+      <div class="mh"><span class="tag2">Mois 3</span><h3>Monétiser par paliers &amp; optimiser</h3></div>
+      <div class="body">
+        <ul>
+          <li>Activer l'offre d'entrée (59-69 € + espace dédié), les upsells et un abonnement récurrent.</li>
+          <li>Lire les UTM : doubler ce qui ramène des leads, alléger le reste.</li>
+          <li>Mettre en place le questionnaire de segmentation B2C / B2B et les séquences dédiées.</li>
+          <li>Poser les bases des chantiers moyen terme : appli d'auto-travail et boutique brandée.</li>
+        </ul>
+        <div class="out"><b>Livrable :</b> des paliers de revenus (dont du récurrent) et une boucle d'optimisation qui tourne.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Honnêteté</div>
+  <h2>Ce que je n'ai pas encore — vision externe</h2>
+  <p class="sub">Ces éléments, que l'équipe suit déjà, affineront le plan une fois en poste.</p>
+  <div class="ext">
+    <h4>À caler ensemble</h4>
+    <ul>
+      <li>Les styles de formation proposés</li>
+      <li>Les thèmes exacts abordés</li>
+      <li>Les KPI internes</li>
+      <li>Le produit phare</li>
+      <li>La récurrence d'achat des prospects</li>
+      <li>La durée de vie d'un lead dans la newsletter / la séquence</li>
+    </ul>
+  </div>
+  <div class="pillars" aria-label="Les cinq piliers éditoriaux">
+    <span class="pill"><span class="dot" style="background:var(--magenta)"></span>Soins Spirituels</span>
+    <span class="pill"><span class="dot" style="background:var(--or)"></span>Âme &amp; Divin</span>
+    <span class="pill"><span class="dot" style="background:var(--brun)"></span>Esprit &amp; Méditation</span>
+    <span class="pill"><span class="dot" style="background:var(--rose)"></span>Cœur &amp; Relations</span>
+    <span class="pill"><span class="dot" style="background:var(--vert)"></span>Réussite &amp; Abondance</span>
+  </div>
+</section>
+
+<section>
+  <div class="ethic">
+    <h3>Garde-fous éthiques — à chaque étage</h3>
+    <ul>
+      <li><b>Aucune promesse invérifiable :</b> « peut aider à », « de nombreuses personnes témoignent » — jamais « guéri », « garanti », « en 7 jours ».</li>
+      <li><b>Vigilance accrue sur le format court :</b> rester sur « apaiser », « accompagner ». J'ajuste les accroches pour les plateformes.</li>
+      <li><b>Transparence :</b> un webinaire rejoué est présenté comme une rediffusion, pas comme un faux direct.</li>
+      <li><b>Pas d'urgence anxiogène, pas de culpabilité,</b> pas de surenchère sur une audience fragile.</li>
+      <li><b>Donner avant de demander,</b> toujours. La confiance est l'actif.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><b>Erwan Jacquet</b> — Lecture du tunnel &amp; plan d'action · Mezaelle · 2026</p>
+  <p style="margin-top:6px;color:#A99A78">Lecture externe · les données internes se caleront avec l'équipe une fois en poste.</p>
+</footer>
+
+</div>
+</body>
+</html>
